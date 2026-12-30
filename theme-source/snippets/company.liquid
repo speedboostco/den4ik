@@ -1,0 +1,8 @@
+{%- comment -%} Company details from theme settings {%- endcomment -%}
+<address class="company">
+  <strong>{{ settings.company_name }}</strong><br>
+  {{ 'contact.reg' | t }} {{ settings.company_reg }}<br>
+  {{ settings.company_address }}<br>
+  <a href="mailto:{{ settings.company_email }}">{{ settings.company_email }}</a><br>
+  <a href="tel:{{ settings.company_phone | remove: ' ' }}">{{ settings.company_phone }}</a>
+</address>

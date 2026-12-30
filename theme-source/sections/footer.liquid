@@ -1,0 +1,55 @@
+{%- capture withdrawal -%}{%- render 'withdrawal-url' -%}{%- endcapture -%}
+{%- if section.settings.show_newsletter -%}
+<section class="news" aria-labelledby="news-title">
+  <div class="wrap news__in">
+    <div><h2 id="news-title">{{ 'newsletter.title' | t }}</h2><p>{{ 'newsletter.text' | t }}</p></div>
+    {%- form 'customer', class: 'form', id: 'newsletter' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="notice" role="status">{{ 'newsletter.success' | t }}</p>
+      {%- else -%}
+        {%- render 'form-errors', form: form -%}
+        <div class="field"><label for="news-email">{{ 'newsletter.email' | t }}</label><input id="news-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></div>
+        <button class="btn" type="submit">{{ 'newsletter.cta' | t }}</button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{%- endif -%}
+<div class="footer-wave" data-footer-wave aria-hidden="true"><div class="footer-wave__ink"></div></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div>
+        {%- render 'logo' -%}
+        <div class="footer__withdraw"><a class="btn" href="{{ withdrawal | strip }}">{{ 'withdrawal.link' | t }}</a></div>
+      </div>
+      <div>
+        <h2>{{ 'footer.shop' | t }}</h2>
+        <ul>{%- for link in section.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- for child in link.links -%}{%- unless child.url == link.url -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endunless -%}{%- endfor -%}{%- endfor -%}</ul>
+      </div>
+      <div>
+        <h2>{{ 'footer.legal' | t }}</h2>
+        <ul>
+          {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endfor -%}
+          <li hidden><button type="button" data-cookies>{{ 'footer.cookies' | t }}</button></li>
+        </ul>
+      </div>
+      <div><h2>{{ 'footer.contact' | t }}</h2>{%- render 'company' -%}</div>
+    </div>
+    <div class="footer__end">
+      <p>© {{ 'now' | date: '%Y' }} {{ settings.company_name }}. {{ 'footer.rights' | t }}</p>
+      <div>
+        {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" rel="noopener">Facebook</a>{%- endif -%}
+        {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" rel="noopener">Instagram</a>{%- endif -%}
+        {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" rel="noopener">TikTok</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{"name":"Footer","tag":"div","enabled_on":{"groups":["footer"]},"settings":[
+{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"},
+{"type":"checkbox","id":"show_newsletter","label":"Show the newsletter form","default":true}
+]}
+{% endschema %}

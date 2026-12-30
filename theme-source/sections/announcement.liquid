@@ -1,0 +1,9 @@
+{%- if settings.promo_enabled or section.settings.text != blank -%}
+  <div class="promo" role="region" aria-label="{{ 'cart.discount' | t }}">
+    {%- assign promo_key = 'promo.' | append: settings.promo_mode -%}
+    <p>{% if section.settings.text != blank %}{{ section.settings.text | escape }}{% else %}{{ promo_key | t }}{% endif %}</p>
+  </div>
+{%- endif -%}
+{% schema %}
+{"name":"Announcement bar","enabled_on":{"groups":["header"]},"settings":[{"type":"text","id":"text","label":"Text","info":"Leave empty to use the offer text, translated automatically."}]}
+{% endschema %}

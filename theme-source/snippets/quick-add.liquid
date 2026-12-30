@@ -1,0 +1,9 @@
+{%- comment -%} One-click add form. Accepts: product, class (optional), label (optional) {%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+{%- assign form_id = 'quick-' | append: product.id | append: '-' | append: uid -%}
+{%- form 'product', product, id: form_id, class: 'quick', data-add: '' -%}
+  <input type="hidden" name="id" value="{{ v.id }}">
+  <button class="btn {{ class }}" type="submit" aria-label="{% if v.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}: {{ product.title | escape }}" {% unless v.available %}disabled{% endunless %}>
+    <span>{% if v.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</span>
+  </button>
+{%- endform -%}

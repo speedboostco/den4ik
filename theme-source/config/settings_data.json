@@ -1,0 +1,42 @@
+{
+  "current": {
+    "promo_enabled": true,
+    "promo_mode": "same",
+    "company_name": "SIA “Luxen Produkts”",
+    "company_reg": "40203718323",
+    "company_address": "Stacijas iela 12–66, Valmiera, Valmieras nov., LV-4201, Latvia",
+    "company_email": "luxen.products@gmail.com",
+    "company_phone": "+371 29340258",
+    "clean_about": true,
+    "use_cutouts": true,
+    "c_light": "#FFFFFF",
+    "c_dark": "#000000",
+    "c_enamel": "#EEF1F4",
+    "c_rinse": "#C9DDF2",
+    "motion": true,
+    "social_facebook": "https://www.facebook.com/people/Luxen/61579246576040/",
+    "social_instagram": "https://www.instagram.com/luxen_mouthwash/",
+    "social_tiktok": "https://www.tiktok.com/@luxen.products"
+  },
+  "presets": {
+    "Default": {
+      "promo_enabled": true,
+      "promo_mode": "same",
+      "company_name": "SIA “Luxen Produkts”",
+      "company_reg": "40203718323",
+      "company_address": "Stacijas iela 12–66, Valmiera, Valmieras nov., LV-4201, Latvia",
+      "company_email": "luxen.products@gmail.com",
+      "company_phone": "+371 29340258",
+      "clean_about": true,
+      "use_cutouts": true,
+      "c_light": "#FFFFFF",
+      "c_dark": "#000000",
+      "c_enamel": "#EEF1F4",
+      "c_rinse": "#C9DDF2",
+      "motion": true,
+      "social_facebook": "https://www.facebook.com/people/Luxen/61579246576040/",
+      "social_instagram": "https://www.instagram.com/luxen_mouthwash/",
+      "social_tiktok": "https://www.tiktok.com/@luxen.products"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<div class="wrap section split">
+  <div class="split__intro"><h1>{{ 'distributor.title' | t }}</h1><p class="lead">{{ 'distributor.text' | t }}</p>{%- render 'company' -%}</div>
+  {%- form 'contact', class: 'form', id: 'distributor-form' -%}
+    <h2 style="font-size:2rem">{{ 'distributor.form' | t }}</h2>
+    {%- if form.posted_successfully? -%}<p class="notice" role="status">{{ 'distributor.success' | t }}</p>{%- endif -%}
+    {%- render 'form-errors', form: form -%}
+    <input type="hidden" name="contact[subject]" value="{{ 'distributor.title' | t }}">
+    <div class="form__two">
+      <div class="field"><label for="d-company">{{ 'distributor.company' | t }} *</label><input id="d-company" name="contact[company]" autocomplete="organization" required></div>
+      <div class="field"><label for="d-country">{{ 'distributor.country' | t }} *</label><input id="d-country" name="contact[country]" autocomplete="country-name" required></div>
+      <div class="field"><label for="d-name">{{ 'contact.name' | t }}</label><input id="d-name" name="contact[name]" autocomplete="name"></div>
+      <div class="field"><label for="d-type">{{ 'distributor.type' | t }}</label><select id="d-type" name="contact[type]">{%- for i in (1..5) -%}{%- assign k = 'distributor.type_' | append: i -%}<option>{{ k | t }}</option>{%- endfor -%}</select></div>
+      <div class="field"><label for="d-email">{{ 'contact.email' | t }} *</label><input id="d-email" type="email" name="contact[email]" autocomplete="email" required></div>
+      <div class="field"><label for="d-phone">{{ 'contact.phone' | t }}</label><input id="d-phone" type="tel" name="contact[phone]" autocomplete="tel"></div>
+    </div>
+    <div class="field"><label for="d-body">{{ 'contact.message' | t }}</label><textarea id="d-body" name="contact[body]"></textarea></div>
+    <div><button class="btn btn--sm-wide" type="submit">{{ 'distributor.send' | t }}</button></div>
+  {%- endform -%}
+</div>

@@ -1,0 +1,12 @@
+<div class="wrap" style="padding-bottom:var(--space)">
+  <div class="page-head"><h1>{{ 'collection.all' | t }}</h1></div>
+  <div class="grid grid--few">
+    {%- for c in collections -%}{%- unless c.handle == 'frontpage' or c.products_count == 0 -%}
+      {%- assign p = c.products.first -%}{%- capture key -%}{%- render 'product-key', product: p -%}{%- endcapture -%}{%- assign key = key | strip -%}
+      <article class="card card--{{ key | default: 'plain' }}"><a class="card__stage" href="{{ c.url }}" tabindex="-1" aria-hidden="true">{%- render 'product-visual', product: p, key: key -%}</a><div class="card__body"><h2 class="card__title" style="font-family:var(--body);font-weight:600;letter-spacing:0"><a href="{{ c.url }}">{{ c.title }}</a></h2></div></article>
+    {%- endunless -%}{%- endfor -%}
+  </div>
+</div>
+{% schema %}
+{"name":"Collection list","settings":[]}
+{% endschema %}

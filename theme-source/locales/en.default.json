@@ -1,0 +1,273 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "motion_off": "Pause animations",
+    "motion_on": "Play animations",
+    "menu": "Menu",
+    "close": "Close",
+    "search": "Search",
+    "cart": "Cart",
+    "account": "Account",
+    "language": "Language",
+    "home": "Home",
+    "load_error": "That did not work. Refresh the page and try again.",
+    "home_title": "Luxen Produkts: toothpaste and mouthwash created by a dentist in Latvia",
+    "home_description": "Alcohol-free mouthwashes and enzyme toothpaste from a Latvian brand founded by a dentist. Delivery to parcel lockers in Latvia, Estonia and Lithuania for €3.00.",
+    "page_of": "Page {{ current }} of {{ total }}",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "promo": {
+    "same": "Buy two of the same product and save 10%",
+    "any": "Buy any two products and save 10%",
+    "hint_same": "Take two of these and save 10% automatically.",
+    "hint_any": "Any two products together cost 10% less.",
+    "cart_same": "Add a second {{ product }} and save 10%."
+  },
+  "hero": {
+    "title_1": "Elevate",
+    "title_2": "your smile",
+    "text": "Oral care founded by a dentist, made for every day.",
+    "cta": "Shop all products",
+    "view": "View {{ product }}"
+  },
+  "profiles": {
+    "brightening": {
+      "name": "Brightening mouthwash",
+      "short": "Brightening",
+      "line": "Helps remove surface stains and leaves a clean mint taste.",
+      "fact_1": "Alcohol-free",
+      "fact_2": "Helps remove surface stains",
+      "fact_3": "Natural mint flavour",
+      "fact_4": "",
+      "size": "500 ml"
+    },
+    "enzyme": {
+      "name": "Enzyme mouthwash",
+      "short": "Enzyme",
+      "line": "Gentle daily rinse with papain, a fruit enzyme.",
+      "fact_1": "Alcohol-free",
+      "fact_2": "Enzyme support with papain",
+      "fact_3": "Gentle cleansing action",
+      "fact_4": "Fresh citrus mint flavour",
+      "size": "500 ml"
+    },
+    "toothpaste": {
+      "name": "Enzyme toothpaste",
+      "short": "Toothpaste",
+      "line": "Daily toothpaste with fluoride to care for enamel.",
+      "fact_1": "Contains fluoride",
+      "fact_2": "Enzyme toothpaste",
+      "fact_3": "Fresh taste",
+      "fact_4": "",
+      "size": "100 ml"
+    }
+  },
+  "range": {
+    "title": "Three products, one routine",
+    "view": "See details"
+  },
+  "set": {
+    "title": "Put your set together",
+    "text": "The toothpaste goes with either mouthwash. Choose yours and both go into the cart together.",
+    "choose": "Choose a mouthwash",
+    "total": "Set with the enzyme toothpaste",
+    "cta": "Add both to cart",
+    "delivery": "One €3.00 delivery covers the whole order."
+  },
+  "story": {
+    "title": "Founded by a dentist, created in Latvia",
+    "text": "Luxen Produkts combines practical experience in dentistry with carefully selected ingredients and quiet, minimalist design.",
+    "point_1_title": "Safety assessed",
+    "point_1": "Every product has a completed Cosmetic Product Safety Report.",
+    "point_2_title": "Registered in the EU",
+    "point_2": "All products are notified in the EU cosmetics portal, CPNP.",
+    "point_3_title": "Laboratory tested",
+    "point_3": "Testing is carried out in Europe under Regulation (EC) No 1223/2009.",
+    "cta": "About the brand"
+  },
+  "faq": {
+    "title": "Before you order",
+    "q1": "How much is delivery and where do you deliver?",
+    "a1": "Delivery costs €3.00 per order. We deliver to parcel lockers in Latvia, Estonia and Lithuania.",
+    "q2": "How long does delivery take?",
+    "a2": "It depends on the parcel locker network, and never more than 30 calendar days from your order.",
+    "q3": "Can I return a product?",
+    "a3": "Yes, within 14 days, if the seal has not been broken. Opened toothpaste and mouthwash cannot be returned for hygiene reasons, unless the product is faulty.",
+    "q4": "How can I pay?",
+    "a4": "You will see every available payment method at checkout before you confirm the order."
+  },
+  "newsletter": {
+    "title": "News from Luxen",
+    "text": "New products and offers by email. You can unsubscribe at any time.",
+    "email": "Email address",
+    "cta": "Sign up",
+    "success": "Thank you. You are on the list."
+  },
+  "product": {
+    "add": "Add to cart",
+    "adding": "Adding",
+    "added": "Added to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "quantity": "Quantity",
+    "decrease": "Reduce quantity of {{ product }}",
+    "increase": "Increase quantity of {{ product }}",
+    "per_litre": "per litre",
+    "tax": "Taxes included. Delivery €3.00 per order.",
+    "ingredients": "Ingredients",
+    "how_to": "How to use",
+    "warnings": "Warnings",
+    "delivery": "Delivery and returns",
+    "delivery_text": "Parcel lockers in Latvia, Estonia and Lithuania, €3.00 per order. Unopened products can be returned within 14 days.",
+    "responsible": "Responsible person",
+    "description": "About the product",
+    "label": "On the label",
+    "missing": "Only you see this in the editor. Fill in the product metafield {{ key }} to show this section to customers.",
+    "pair": "Goes well with",
+    "media": "Photo {{ index }} of {{ product }}",
+    "regular": "Regular price",
+    "sale": "Sale price",
+    "email": "Email",
+    "phone": "Phone"
+  },
+  "collection": {
+    "all": "Products",
+    "empty": "There are no products here yet.",
+    "sort": "Sort by"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "empty_cta": "Shop all products",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "discount": "Discount",
+    "checkout": "Check out",
+    "view": "View cart",
+    "remove": "Remove",
+    "remove_item": "Remove {{ product }}",
+    "delivery": "Delivery €3.00, shown at checkout. Taxes included.",
+    "update": "Update cart",
+    "note": "Order note",
+    "count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    }
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "What are you looking for?",
+    "results": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "none": "Nothing found for “{{ terms }}”. Check the spelling or browse all products."
+  },
+  "about": {
+    "title": "About us",
+    "lead": "A healthy smile begins with proper and effective daily oral care.",
+    "p1": "Luxen Produkts is a Latvian brand founded by a dentist. It brings together professional dental knowledge, advanced ingredients and elegant, minimalist design.",
+    "p2": "When we develop a product, we look closely at the properties of every ingredient, how they work together and what they do for oral care.",
+    "values": "What we stand for",
+    "v1t": "Professionalism",
+    "v1": "Knowledge and practical experience in dentistry.",
+    "v2t": "Quality",
+    "v2": "Carefully selected ingredients and attention to every detail.",
+    "v3t": "Innovation",
+    "v3": "Modern solutions for more effective oral hygiene.",
+    "v4t": "Prevention",
+    "v4": "A long-term commitment to healthy teeth and gums.",
+    "v5t": "Aesthetics",
+    "v5": "Considered design that is a pleasure to use.",
+    "mission": "Our mission",
+    "mission_text": "To make everyday oral care more effective, simpler and more enjoyable, and to help people keep healthy teeth throughout their lives."
+  },
+  "contact": {
+    "title": "Contact us",
+    "text": "Write or call. We reply to complaints within 14 days.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Your message has been sent. We will reply by email.",
+    "company": "Company details",
+    "reg": "Registration No.",
+    "address": "Address"
+  },
+  "distributor": {
+    "title": "Become a distributor",
+    "text": "Join our distribution network and add Luxen Produkts to your range. You get wholesale prices and dedicated support.",
+    "form": "Tell us about your company",
+    "company": "Company",
+    "country": "Country",
+    "type": "Type of business",
+    "type_1": "Pharmacy",
+    "type_2": "Dental clinic",
+    "type_3": "Shop",
+    "type_4": "Online store",
+    "type_5": "Other",
+    "send": "Send application",
+    "success": "Your application has been sent. We will reply by email."
+  },
+  "withdrawal": {
+    "link": "Withdraw from contract",
+    "title": "Withdraw from contract",
+    "text": "You can withdraw from your order within 14 days of receiving it, without giving a reason.",
+    "hygiene": "If you have broken the protective seal of a toothpaste or mouthwash, that product cannot be returned for hygiene reasons.",
+    "first": "First name",
+    "last": "Last name",
+    "order": "Order number",
+    "order_help": "You will find it in the order confirmation email, for example #1001.",
+    "email": "Email for the confirmation",
+    "items": "Products you are returning",
+    "items_help": "Leave empty if you are withdrawing from the whole order.",
+    "whole": "Whole order",
+    "next": "Continue",
+    "check": "Check your notice",
+    "back": "Edit",
+    "statement": "I withdraw from the contract for the purchase of the products listed below.",
+    "confirm": "Confirm withdrawal",
+    "success": "Your withdrawal notice has been submitted",
+    "success_text": "Keep a copy for your records. We will confirm receipt by email.",
+    "submitted": "Submitted",
+    "save": "Save a copy",
+    "subject": "Withdrawal from contract"
+  },
+  "footer": {
+    "shop": "Shop",
+    "help": "Help",
+    "legal": "Terms and policies",
+    "contact": "Contact",
+    "cookies": "Cookie settings",
+    "rights": "All rights reserved."
+  },
+  "not_found": {
+    "title": "This page does not exist",
+    "text": "The address may be mistyped, or the page has been moved.",
+    "cta": "Shop all products"
+  },
+  "blog": {
+    "read": "Read article",
+    "empty": "There are no articles yet.",
+    "by": "By {{ author }}"
+  },
+  "gift_card": {
+    "title": "Your gift card",
+    "expired": "This gift card has expired",
+    "code": "Gift card code",
+    "shop": "Go to the shop",
+    "expires": "Valid until {{ date }}"
+  },
+  "password": {
+    "title": "Opening soon",
+    "text": "We are getting the shop ready.",
+    "enter": "Enter with password",
+    "password": "Password",
+    "submit": "Enter"
+  },
+  "date": {
+    "format": "%B %-d, %Y"
+  }
+}

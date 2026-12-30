@@ -1,0 +1,16 @@
+{%- comment -%} Accepts: name {%- endcomment -%}
+<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'search' -%}<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+    {%- when 'bag' -%}<path d="M5 8h14l1 12.5H4L5 8Z"/><path d="M8.5 10.500V7a3.5 3.5 0 0 1 7 0v3.5"/>
+    {%- when 'user' -%}<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.500c.7-4 3.7-6 7.5-6s6.8 2 7.5 6"/>
+    {%- when 'menu' -%}<path d="M3.5 8.500h17M3.5 15.500h17"/>
+    {%- when 'close' -%}<path d="m5.5 5.5 13 13m0-13-13 13"/>
+    {%- when 'minus' -%}<path d="M6 12h12"/>
+    {%- when 'plus' -%}<path d="M6 12h12M12 6v12"/>
+    {%- when 'check' -%}<path d="m5 12.5 4.5 4.500L19 7.5"/>
+    {%- when 'pause' -%}<path d="M9 6v12M15 6v12"/>
+    {%- when 'play' -%}<path d="M8 5.5v13l10.5-6.5L8 5.5Z"/>
+    {%- when 'chevron' -%}<path d="m6 9.5 6 6 6-6"/>
+  {%- endcase -%}
+</svg>

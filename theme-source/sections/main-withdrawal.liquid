@@ -1,0 +1,31 @@
+<div class="wrap">{%- render 'withdrawal-receipt' -%}</div>
+<div class="wrap section split" data-hide-on-receipt>
+  <div class="split__intro"><h1>{{ 'withdrawal.title' | t }}</h1><p class="lead">{{ 'withdrawal.text' | t }}</p><p>{{ 'withdrawal.hygiene' | t }}</p>{%- render 'company' -%}</div>
+  {%- capture statement -%}{{ 'withdrawal.statement' | t }}{%- endcapture -%}
+  {%- capture title -%}{{ 'withdrawal.subject' | t }}{%- endcapture -%}
+  {%- form 'contact', id: 'withdrawal-form', class: 'form', data-withdrawal: '', data-statement: statement, data-title: title -%}
+    {%- if form.posted_successfully? -%}<p class="notice" role="status">{{ 'withdrawal.success' | t }}. {{ 'withdrawal.success_text' | t }}</p>{%- endif -%}
+    {%- render 'form-errors', form: form -%}
+    <input type="hidden" name="contact[subject]" value="{{ title }}">
+    <input type="hidden" name="contact[statement]" value="{{ statement }}">
+    <div class="form" data-step-one>
+      <div class="form__two">
+        <div class="field"><label for="w-first">{{ 'withdrawal.first' | t }} *</label><input id="w-first" name="contact[first_name]" autocomplete="given-name" required data-label="{{ 'withdrawal.first' | t }}" value="{{ customer.first_name }}"></div>
+        <div class="field"><label for="w-last">{{ 'withdrawal.last' | t }} *</label><input id="w-last" name="contact[last_name]" autocomplete="family-name" required data-label="{{ 'withdrawal.last' | t }}" value="{{ customer.last_name }}"></div>
+      </div>
+      <div class="field"><label for="w-order">{{ 'withdrawal.order' | t }} *</label><input id="w-order" name="contact[order]" required aria-describedby="w-order-help" data-label="{{ 'withdrawal.order' | t }}"><small id="w-order-help">{{ 'withdrawal.order_help' | t }}</small></div>
+      <div class="field"><label for="w-email">{{ 'withdrawal.email' | t }} *</label><input id="w-email" type="email" name="contact[email]" autocomplete="email" required data-label="{{ 'withdrawal.email' | t }}" value="{{ customer.email }}"></div>
+      <div class="field"><label for="w-items">{{ 'withdrawal.items' | t }}</label><textarea id="w-items" name="contact[body]" aria-describedby="w-items-help" data-label="{{ 'withdrawal.items' | t }}" style="min-height:96px"></textarea><small id="w-items-help">{{ 'withdrawal.items_help' | t }}</small></div>
+      <div><button class="btn btn--sm-wide" type="button" data-next>{{ 'withdrawal.next' | t }}</button></div>
+    </div>
+    <div class="form" data-step-two>
+      <h2 style="font-size:2rem" tabindex="-1">{{ 'withdrawal.check' | t }}</h2>
+      <p>{{ statement }}</p>
+      <dl class="review" data-review></dl>
+      <div class="actions"><button class="btn btn--sm-wide" type="submit">{{ 'withdrawal.confirm' | t }}</button><button class="text-btn" type="button" data-back>{{ 'withdrawal.back' | t }}</button></div>
+    </div>
+  {%- endform -%}
+</div>
+{% schema %}
+{"name":"Withdrawal form","settings":[{"type":"paragraph","content":"Notices arrive at the store email like contact form messages. Shopify does not email the customer automatically: reply to each notice, or turn on self-serve returns in Settings, Customer accounts."}]}
+{% endschema %}

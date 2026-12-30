@@ -1,0 +1,73 @@
+{%- assign menu = section.settings.menu -%}
+<header class="header">
+  <div>
+    <button class="tool burger" type="button" data-open="menu-panel" aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+    <nav class="nav" aria-label="{{ 'general.menu' | t }}">
+      <ul>
+        {%- for link in menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details>
+                <summary>{{ link.title }}{% render 'icon', name: 'chevron' %}</summary>
+                <ul>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+  <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}, {{ 'general.home' | t }}">
+    {%- if section.settings.logo != blank -%}
+      {{ section.settings.logo | image_url: width: 440 | image_tag: class: 'logo', alt: '', loading: 'eager' }}
+    {%- else -%}
+      {%- render 'logo' -%}
+    {%- endif -%}
+  </a>
+  <div class="tools">
+    {%- if localization.available_languages.size > 1 -%}
+      <div class="langs">{%- render 'languages', uid: 'header' -%}</div>
+    {%- endif -%}
+    <a class="tool" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+    {%- if shop.customer_accounts_enabled -%}
+      <a class="tool tool--user" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'user' %}</a>
+    {%- endif -%}
+    <a class="tool" href="{{ routes.cart_url }}" {% unless template.name == 'cart' %}data-open="cart-drawer"{% endunless %}>
+      {% render 'icon', name: 'bag' %}<span class="visually-hidden">{{ 'general.cart' | t }}</span>
+      <span class="tool__count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+    </a>
+  </div>
+</header>
+<dialog class="panel panel--left panel--menu" id="menu-panel" aria-label="{{ 'general.menu' | t }}">
+  <div class="panel__head"><h2>{{ 'general.menu' | t }}</h2><button class="tool" type="button" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+  <div class="panel__body">
+    <ul class="menu-list">
+      {%- for link in menu.links -%}
+        <li>
+          <a href="{{ link.url }}">{{ link.title }}</a>
+          {%- if link.links.size > 0 -%}
+            <ul>{%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}</ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <li><ul><li><a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{{ 'general.account' | t }}</a></li></ul></li>
+      {%- endif -%}
+    </ul>
+    {%- if localization.available_languages.size > 1 -%}
+      <div class="langs">{%- render 'languages', uid: 'menu' -%}</div>
+    {%- endif -%}
+  </div>
+</dialog>
+{% schema %}
+{"name":"Header","tag":"div","class":"header-wrap","enabled_on":{"groups":["header"]},"settings":[
+{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"},
+{"type":"image_picker","id":"logo","label":"Logo","info":"Leave empty to use the built-in vector logo."}
+]}
+{% endschema %}

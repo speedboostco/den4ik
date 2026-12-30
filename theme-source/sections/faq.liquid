@@ -1,0 +1,15 @@
+<div class="section"><div class="wrap faq">
+  <h2>{{ 'faq.title' | t }}</h2>
+  <div>
+    {%- for i in (1..4) -%}
+      {%- assign q = 'faq.q' | append: i -%}{%- assign a = 'faq.a' | append: i -%}
+      <details class="acc"><summary>{{ q | t }}{% render 'icon', name: 'chevron' %}</summary><div class="acc__body"><p>{{ a | t }}</p></div></details>
+    {%- endfor -%}
+    {%- for block in section.blocks -%}
+      <details class="acc" {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}{% render 'icon', name: 'chevron' %}</summary><div class="acc__body rte">{{ block.settings.answer }}</div></details>
+    {%- endfor -%}
+  </div>
+</div></div>
+{% schema %}
+{"name":"Questions","settings":[{"type":"paragraph","content":"Delivery, returns and payment are built in and translated. Add your own questions below."}],"blocks":[{"type":"question","name":"Question","settings":[{"type":"text","id":"question","label":"Question"},{"type":"richtext","id":"answer","label":"Answer"}]}],"presets":[{"name":"Questions"}]}
+{% endschema %}

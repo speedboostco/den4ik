@@ -1,0 +1,10 @@
+<article class="wrap" style="padding-bottom:var(--space)">
+  {%- assign date_format = 'date.format' | t -%}
+  <div class="page-head"><h1>{{ article.title }}</h1><p class="mute">{{ article.published_at | time_tag: date_format }}</p></div>
+  {%- if article.image -%}{{ article.image | image_url: width: 1600 | image_tag: widths: '500,1000,1600', sizes: '100vw' }}{%- endif -%}
+  <div class="rte" style="margin-top:36px">{{ article.content }}</div>
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}
+{"name":"Article","settings":[]}
+{% endschema %}

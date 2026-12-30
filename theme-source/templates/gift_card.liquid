@@ -1,0 +1,22 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+    <title>{{ 'gift_card.title' | t }}</title>
+    {% style %}:root{--light:{{ settings.c_light }};--dark:{{ settings.c_dark }};--enamel:{{ settings.c_enamel }};--rinse:{{ settings.c_rinse }}}{% endstyle %}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="wrap section"><div class="empty">
+      {%- render 'logo' -%}
+      <h1>{{ 'gift_card.title' | t }}</h1>
+      <p class="h2">{{ gift_card.balance | money }}</p>
+      {%- if gift_card.expired -%}<p class="notice notice--error">{{ 'gift_card.expired' | t }}</p>{%- endif -%}
+      <div class="field"><label for="code">{{ 'gift_card.code' | t }}</label><input id="code" readonly value="{{ gift_card.code | format_code }}"></div>
+      {%- if gift_card.expires_on -%}{%- assign date_format = 'date.format' | t -%}{%- assign expires = gift_card.expires_on | date: date_format -%}<p>{{ 'gift_card.expires' | t: date: expires }}</p>{%- endif -%}
+      <a class="btn" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a>
+    </div></main>
+  </body>
+</html>

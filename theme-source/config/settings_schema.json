@@ -1,0 +1,38 @@
+[
+  {"name":"theme_info","theme_name":"Luxen Seam","theme_version":"1.1.0","theme_author":"Luxen Produkts","theme_documentation_url":"https://www.luxenproducts.com","theme_support_url":"https://www.luxenproducts.com/pages/contact"},
+  {"name":"Offer","settings":[
+    {"type":"checkbox","id":"promo_enabled","label":"Show the 10% offer across the site","default":true},
+    {"type":"select","id":"promo_mode","label":"How the discount works","options":[{"value":"same","label":"Two of the same product"},{"value":"any","label":"Any two products"}],"default":"same","info":"This changes the text only. It must match the automatic discount in Shopify admin, under Discounts."}
+  ]},
+  {"name":"Company details","settings":[
+    {"type":"paragraph","content":"Shown in the footer, on the contact page and as the responsible person on product pages."},
+    {"type":"text","id":"company_name","label":"Company name","default":"SIA “Luxen Produkts”"},
+    {"type":"text","id":"company_reg","label":"Registration number","default":"40203718323"},
+    {"type":"text","id":"company_address","label":"Address","default":"Stacijas iela 12–66, Valmiera, Valmieras nov., LV-4201, Latvia"},
+    {"type":"text","id":"company_email","label":"Email","default":"luxen.products@gmail.com"},
+    {"type":"text","id":"company_phone","label":"Phone","default":"+371 29340258"}
+  ]},
+  {"name":"Pages","settings":[
+    {"type":"page","id":"withdrawal_page","label":"Withdrawal page","info":"Optional. Create a page with the template “withdrawal”. If empty, the form opens on the contact page address."},
+    {"type":"checkbox","id":"clean_about","label":"Use the clean built-in text on the About us page","default":true,"info":"Turn off to show the page content from Shopify admin."}
+  ]},
+  {"name":"Product images","settings":[
+    {"type":"checkbox","id":"use_cutouts","label":"Use the built-in studio cutouts","default":true,"info":"Turn off after you upload new photos to the products."}
+  ]},
+  {"name":"Colours","settings":[
+    {"type":"color","id":"c_light","label":"Light side","default":"#FFFFFF"},
+    {"type":"color","id":"c_dark","label":"Dark side","default":"#000000"},
+    {"type":"color","id":"c_enamel","label":"Enamel grey","default":"#EEF1F4"},
+    {"type":"color","id":"c_rinse","label":"Rinse blue","default":"#C9DDF2"}
+  ]},
+  {"name":"Motion","settings":[
+    {"type":"checkbox","id":"motion","label":"Animations","default":true,"info":"Visitors who ask their device for less motion never see them."}
+  ]},
+  {"name":"Social media","settings":[
+    {"type":"text","id":"social_facebook","label":"Facebook","default":"https://www.facebook.com/people/Luxen/61579246576040/"},
+    {"type":"text","id":"social_instagram","label":"Instagram","default":"https://www.instagram.com/luxen_mouthwash/"},
+    {"type":"text","id":"social_tiktok","label":"TikTok","default":"https://www.tiktok.com/@luxen.products"},
+    {"type":"image_picker","id":"share_image","label":"Sharing image","info":"Shown when a link is shared. 1200 × 630 px."},
+    {"type":"image_picker","id":"favicon","label":"Favicon"}
+  ]}
+]

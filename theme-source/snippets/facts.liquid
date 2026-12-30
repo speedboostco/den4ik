@@ -1,0 +1,8 @@
+{%- comment -%} Claims printed on the packaging. Accepts: key {%- endcomment -%}
+<ul class="facts">
+  {%- for i in (1..4) -%}
+    {%- assign k = 'profiles.' | append: key | append: '.fact_' | append: i -%}
+    {%- assign fact = k | t -%}
+    {%- unless fact == blank or fact contains 'ranslation missing' -%}<li>{% render 'icon', name: 'check' %}<span>{{ fact }}</span></li>{%- endunless -%}
+  {%- endfor -%}
+</ul>

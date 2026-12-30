@@ -1,0 +1,14 @@
+<div class="wrap section split" data-hide-on-receipt>
+  <div class="split__intro"><h1>{{ 'contact.title' | t }}</h1><p class="lead">{{ 'contact.text' | t }}</p>{%- render 'company' -%}</div>
+  {%- form 'contact', class: 'form', id: 'contact-form' -%}
+    {%- if form.posted_successfully? -%}<p class="notice" role="status">{{ 'contact.success' | t }}</p>{%- endif -%}
+    {%- render 'form-errors', form: form -%}
+    <div class="field"><label for="c-name">{{ 'contact.name' | t }}</label><input id="c-name" name="contact[name]" autocomplete="name" value="{{ form.name }}"></div>
+    <div class="form__two">
+      <div class="field"><label for="c-email">{{ 'contact.email' | t }} *</label><input id="c-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></div>
+      <div class="field"><label for="c-phone">{{ 'contact.phone' | t }}</label><input id="c-phone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></div>
+    </div>
+    <div class="field"><label for="c-body">{{ 'contact.message' | t }} *</label><textarea id="c-body" name="contact[body]" required>{{ form.body }}</textarea></div>
+    <div><button class="btn btn--sm-wide" type="submit">{{ 'contact.send' | t }}</button></div>
+  {%- endform -%}
+</div>

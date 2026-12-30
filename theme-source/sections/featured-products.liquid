@@ -1,0 +1,8 @@
+{%- assign c = section.settings.collection | default: collections.all -%}
+<div class="section"><div class="wrap">
+  <h2 style="margin-bottom:1em">{% if section.settings.title != blank %}{{ section.settings.title | escape }}{% else %}{{ 'collection.all' | t }}{% endif %}</h2>
+  <div class="grid">{%- for product in c.products limit: 6 -%}{%- render 'product-card', product: product, uid: section.id -%}{%- endfor -%}</div>
+</div></div>
+{% schema %}
+{"name":"Product grid","settings":[{"type":"text","id":"title","label":"Heading"},{"type":"collection","id":"collection","label":"Collection"}],"presets":[{"name":"Product grid"}]}
+{% endschema %}

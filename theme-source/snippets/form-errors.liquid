@@ -1,0 +1,4 @@
+{%- comment -%} Accepts: form {%- endcomment -%}
+{%- if form.errors -%}
+  <div class="notice notice--error" role="alert" tabindex="-1">{{ form.errors | default_errors }}</div>
+{%- endif -%}

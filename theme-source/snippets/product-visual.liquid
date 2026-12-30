@@ -1,0 +1,18 @@
+{%- comment -%}
+  Product cutout from the theme, or the product photo.
+  Accepts: product, key, sizes, eager (boolean), alt (optional)
+{%- endcomment -%}
+{%- if settings.use_cutouts and key != blank -%}
+  {%- assign file = 'cut-' | append: key | append: '.webp' -%}
+  {%- assign w = 475 -%}
+  {%- if key == 'enzyme' -%}{%- assign w = 488 -%}{%- elsif key == 'toothpaste' -%}{%- assign w = 498 -%}{%- endif -%}
+  <img class="cutout cutout--{{ key }}" src="{{ file | asset_url }}" alt="{{ alt | default: product.title | escape }}" width="{{ w }}" height="1300" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+{%- elsif product.featured_image != blank -%}
+  {%- if eager -%}
+    {{ product.featured_image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '300,600,900,1200', sizes: sizes, class: 'photo', alt: alt }}
+  {%- else -%}
+    {{ product.featured_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '300,600,900,1200', sizes: sizes, class: 'photo', alt: alt }}
+  {%- endif -%}
+{%- else -%}
+  {{ 'product-1' | placeholder_svg_tag: 'photo' }}
+{%- endif -%}

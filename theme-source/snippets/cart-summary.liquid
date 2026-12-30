@@ -1,0 +1,13 @@
+{%- comment -%} Accepts: uid, show_cart_link {%- endcomment -%}
+<div class="sum">
+  <dl>
+    {%- if cart.total_discount > 0 -%}<div><dt>{{ 'cart.discount' | t }}</dt><dd>−{{ cart.total_discount | money }}</dd></div>{%- endif -%}
+    <div class="sum__total"><dt>{{ 'cart.total' | t }}</dt><dd>{{ cart.total_price | money_with_currency }}</dd></div>
+  </dl>
+  <p>{{ 'cart.delivery' | t }}</p>
+  <form action="{{ routes.cart_url }}" method="post" id="cart-form-{{ uid }}">
+    <button class="btn btn--wide" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+    <noscript><button class="text-btn" type="submit" name="update">{{ 'cart.update' | t }}</button></noscript>
+  </form>
+  {%- if show_cart_link -%}<a class="text-btn" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>{%- endif -%}
+</div>

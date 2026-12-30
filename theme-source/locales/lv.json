@@ -1,0 +1,275 @@
+{
+  "general": {
+    "skip": "Pāriet uz saturu",
+    "motion_off": "Apturēt animācijas",
+    "motion_on": "Ieslēgt animācijas",
+    "menu": "Izvēlne",
+    "close": "Aizvērt",
+    "search": "Meklēt",
+    "cart": "Grozs",
+    "account": "Konts",
+    "language": "Valoda",
+    "home": "Sākums",
+    "load_error": "Neizdevās. Atsvaidziniet lapu un mēģiniet vēlreiz.",
+    "home_title": "Luxen Produkts: zobārsta radīta zobu pasta un mutes skalojamie līdzekļi",
+    "home_description": "Mutes skalojamie līdzekļi bez spirta un enzīmu zobu pasta no Latvijas zīmola, ko dibinājis zobārsts. Piegāde uz pakomātiem Latvijā, Igaunijā un Lietuvā par 3,00 €.",
+    "page_of": "{{ current }}. lapa no {{ total }}",
+    "previous": "Iepriekšējā",
+    "next": "Nākamā"
+  },
+  "promo": {
+    "same": "Pērciet divus vienādus produktus un ietaupiet 10%",
+    "any": "Pērciet jebkurus divus produktus un ietaupiet 10%",
+    "hint_same": "Paņemiet divus un automātiski ietaupiet 10%.",
+    "hint_any": "Jebkuri divi produkti kopā maksā par 10% mazāk.",
+    "cart_same": "Pievienojiet vēl vienu “{{ product }}” un ietaupiet 10%."
+  },
+  "hero": {
+    "title_1": "Izcel",
+    "title_2": "savu smaidu",
+    "text": "Zobārsta dibināts mutes kopšanas zīmols katrai dienai.",
+    "cta": "Skatīt visus produktus",
+    "view": "Skatīt: {{ product }}"
+  },
+  "profiles": {
+    "brightening": {
+      "name": "Balinošais mutes skalojamais līdzeklis",
+      "short": "Balinošais",
+      "line": "Palīdz noņemt virsējos traipus un atstāj tīru piparmētru garšu.",
+      "fact_1": "Bez spirta",
+      "fact_2": "Palīdz noņemt virsējos traipus",
+      "fact_3": "Dabīga piparmētru garša",
+      "fact_4": "",
+      "size": "500 ml"
+    },
+    "enzyme": {
+      "name": "Enzīmu mutes skalojamais līdzeklis",
+      "short": "Enzīmu",
+      "line": "Saudzīgs ikdienas skalojamais līdzeklis ar augļu enzīmu papaīnu.",
+      "fact_1": "Bez spirta",
+      "fact_2": "Enzīmu atbalsts ar papaīnu",
+      "fact_3": "Saudzīga attīrīšana",
+      "fact_4": "Svaiga citrusu un piparmētru garša",
+      "size": "500 ml"
+    },
+    "toothpaste": {
+      "name": "Enzīmu zobu pasta",
+      "short": "Zobu pasta",
+      "line": "Ikdienas zobu pasta ar fluorīdu zobu emaljas kopšanai.",
+      "fact_1": "Satur fluorīdu",
+      "fact_2": "Enzīmu zobu pasta",
+      "fact_3": "Svaiga garša",
+      "fact_4": "",
+      "size": "100 ml"
+    }
+  },
+  "range": {
+    "title": "Trīs produkti vienai rutīnai",
+    "view": "Uzzināt vairāk"
+  },
+  "set": {
+    "title": "Salieciet savu komplektu",
+    "text": "Zobu pasta sader ar abiem mutes skalojamajiem līdzekļiem. Izvēlieties savējo, un abi produkti nonāks grozā kopā.",
+    "choose": "Izvēlieties mutes skalojamo līdzekli",
+    "total": "Komplekts ar enzīmu zobu pastu",
+    "cta": "Pievienot abus grozam",
+    "delivery": "Viena 3,00 € piegāde sedz visu pasūtījumu."
+  },
+  "story": {
+    "title": "Dibinājis zobārsts, radīts Latvijā",
+    "text": "Luxen Produkts apvieno praktisku pieredzi zobārstniecībā, rūpīgi atlasītas sastāvdaļas un mierīgu, minimālistisku dizainu.",
+    "point_1_title": "Novērtēts drošums",
+    "point_1": "Katram produktam ir sagatavots kosmētikas līdzekļa drošuma ziņojums.",
+    "point_2_title": "Reģistrēts ES",
+    "point_2": "Visi produkti ir paziņoti ES kosmētikas līdzekļu portālā CPNP.",
+    "point_3_title": "Testēts laboratorijā",
+    "point_3": "Testēšana veikta Eiropā atbilstoši Regulai (EK) Nr. 1223/2009.",
+    "cta": "Par zīmolu"
+  },
+  "faq": {
+    "title": "Pirms pasūtīšanas",
+    "q1": "Cik maksā piegāde, un kurp piegādājat?",
+    "a1": "Piegāde maksā 3,00 € par pasūtījumu. Piegādājam uz pakomātiem Latvijā, Igaunijā un Lietuvā.",
+    "q2": "Cik ilgi jāgaida piegāde?",
+    "a2": "Tas atkarīgs no pakomātu tīkla, bet ne ilgāk kā 30 kalendāro dienu no pasūtījuma.",
+    "q3": "Vai preci var atgriezt?",
+    "a3": "Jā, 14 dienu laikā, ja aizsargplomba nav bojāta. Atvērtu zobu pastu vai mutes skalojamo līdzekli higiēnas dēļ atgriezt nevar, ja vien precei nav defekta.",
+    "q4": "Kā var norēķināties?",
+    "a4": "Visus pieejamos maksāšanas veidus redzēsiet, noformējot pasūtījumu, vēl pirms tā apstiprināšanas."
+  },
+  "newsletter": {
+    "title": "Luxen jaunumi",
+    "text": "Jauni produkti un piedāvājumi e-pastā. Atteikties varat jebkurā laikā.",
+    "email": "E-pasta adrese",
+    "cta": "Pieteikties",
+    "success": "Paldies! Jūs esat pieteicies jaunumiem."
+  },
+  "product": {
+    "add": "Pievienot grozam",
+    "adding": "Pievieno",
+    "added": "Pievienots grozam",
+    "sold_out": "Izpārdots",
+    "unavailable": "Nav pieejams",
+    "quantity": "Daudzums",
+    "decrease": "Samazināt daudzumu: {{ product }}",
+    "increase": "Palielināt daudzumu: {{ product }}",
+    "per_litre": "par litru",
+    "tax": "Nodokļi iekļauti. Piegāde 3,00 € par pasūtījumu.",
+    "ingredients": "Sastāvs",
+    "how_to": "Lietošana",
+    "warnings": "Brīdinājumi",
+    "delivery": "Piegāde un atgriešana",
+    "delivery_text": "Pakomāti Latvijā, Igaunijā un Lietuvā, 3,00 € par pasūtījumu. Neatvērtu preci var atgriezt 14 dienu laikā.",
+    "responsible": "Atbildīgā persona",
+    "description": "Par produktu",
+    "label": "Uz etiķetes",
+    "missing": "To redzat tikai jūs redaktorā. Aizpildiet produkta metalauku {{ key }}, lai šo sadaļu redzētu pircēji.",
+    "pair": "Labi sader ar",
+    "media": "{{ product }}, {{ index }}. attēls",
+    "regular": "Parastā cena",
+    "sale": "Akcijas cena",
+    "email": "E-pasts",
+    "phone": "Tālrunis"
+  },
+  "collection": {
+    "all": "Produkti",
+    "empty": "Šeit vēl nav produktu.",
+    "sort": "Kārtot pēc"
+  },
+  "cart": {
+    "title": "Grozs",
+    "empty": "Jūsu grozs ir tukšs.",
+    "empty_cta": "Skatīt visus produktus",
+    "subtotal": "Starpsumma",
+    "total": "Kopā",
+    "discount": "Atlaide",
+    "checkout": "Noformēt pasūtījumu",
+    "view": "Skatīt grozu",
+    "remove": "Noņemt",
+    "remove_item": "Noņemt: {{ product }}",
+    "delivery": "Piegāde 3,00 €, to redzēsiet, noformējot pasūtījumu. Nodokļi iekļauti.",
+    "update": "Atjaunināt grozu",
+    "note": "Piezīme pasūtījumam",
+    "count": {
+      "zero": "{{ count }} preču",
+      "one": "{{ count }} prece",
+      "other": "{{ count }} preces"
+    }
+  },
+  "search": {
+    "title": "Meklēšana",
+    "placeholder": "Ko jūs meklējat?",
+    "results": {
+      "zero": "{{ count }} rezultātu vaicājumam “{{ terms }}”",
+      "one": "{{ count }} rezultāts vaicājumam “{{ terms }}”",
+      "other": "{{ count }} rezultāti vaicājumam “{{ terms }}”"
+    },
+    "none": "Vaicājumam “{{ terms }}” nekas nav atrasts. Pārbaudiet rakstību vai apskatiet visus produktus."
+  },
+  "about": {
+    "title": "Par mums",
+    "lead": "Veselīgs smaids sākas ar pareizu un efektīvu ikdienas mutes dobuma kopšanu.",
+    "p1": "Luxen Produkts ir Latvijas zīmols, ko dibinājis zobārsts. Tajā apvienotas profesionālas zināšanas zobārstniecībā, modernas sastāvdaļas un elegants, minimālistisks dizains.",
+    "p2": "Izstrādājot katru produktu, rūpīgi izvērtējam tā sastāvdaļu īpašības, to savstarpējo mijiedarbību un nozīmi mutes dobuma kopšanā.",
+    "values": "Mūsu vērtības",
+    "v1t": "Profesionalitāte",
+    "v1": "Zināšanas un praktiskā pieredze zobārstniecībā.",
+    "v2t": "Kvalitāte",
+    "v2": "Rūpīgi atlasītas sastāvdaļas un uzmanība katrai detaļai.",
+    "v3t": "Inovācijas",
+    "v3": "Mūsdienīgi risinājumi efektīvākai mutes higiēnai.",
+    "v4t": "Profilakse",
+    "v4": "Ilgtermiņa rūpes par zobu un smaganu veselību.",
+    "v5t": "Estētika",
+    "v5": "Pārdomāts dizains un patīkama lietošanas pieredze.",
+    "mission": "Mūsu misija",
+    "mission_text": "Padarīt ikdienas mutes dobuma kopšanu efektīvāku, vienkāršāku un patīkamāku un palīdzēt cilvēkiem saglabāt veselus zobus visas dzīves garumā."
+  },
+  "contact": {
+    "title": "Sazinieties ar mums",
+    "text": "Rakstiet vai zvaniet. Uz pretenzijām atbildam 14 dienu laikā.",
+    "name": "Vārds",
+    "email": "E-pasts",
+    "phone": "Tālrunis",
+    "message": "Ziņa",
+    "send": "Nosūtīt ziņu",
+    "success": "Jūsu ziņa ir nosūtīta. Atbildēsim pa e-pastu.",
+    "company": "Rekvizīti",
+    "reg": "Reģistrācijas Nr.",
+    "address": "Adrese"
+  },
+  "distributor": {
+    "title": "Kļūstiet par izplatītāju",
+    "text": "Pievienojieties mūsu izplatīšanas tīklam un papildiniet sortimentu ar Luxen Produkts. Jūs saņemsiet vairumtirdzniecības cenas un individuālu atbalstu.",
+    "form": "Pastāstiet par savu uzņēmumu",
+    "company": "Uzņēmums",
+    "country": "Valsts",
+    "type": "Darbības veids",
+    "type_1": "Aptieka",
+    "type_2": "Zobārstniecības klīnika",
+    "type_3": "Veikals",
+    "type_4": "Interneta veikals",
+    "type_5": "Cits",
+    "send": "Nosūtīt pieteikumu",
+    "success": "Jūsu pieteikums ir nosūtīts. Atbildēsim pa e-pastu."
+  },
+  "withdrawal": {
+    "link": "Atteikties no līguma",
+    "title": "Atteikties no līguma",
+    "text": "No pasūtījuma varat atteikties 14 dienu laikā pēc tā saņemšanas, nenorādot iemeslu.",
+    "hygiene": "Ja zobu pastas vai mutes skalojamā līdzekļa aizsargplomba ir atvērta, šo preci higiēnas dēļ atgriezt nevar.",
+    "first": "Vārds",
+    "last": "Uzvārds",
+    "order": "Pasūtījuma numurs",
+    "order_help": "To atradīsiet pasūtījuma apstiprinājuma e-pastā, piemēram, #1001.",
+    "email": "E-pasts apstiprinājumam",
+    "items": "Preces, ko atgriežat",
+    "items_help": "Atstājiet tukšu, ja atsakāties no visa pasūtījuma.",
+    "whole": "Viss pasūtījums",
+    "next": "Turpināt",
+    "check": "Pārbaudiet paziņojumu",
+    "back": "Labot",
+    "statement": "Es atsakos no līguma par tālāk norādīto preču iegādi.",
+    "confirm": "Apstiprināt atteikumu",
+    "success": "Jūsu atteikuma paziņojums ir iesniegts",
+    "success_text": "Saglabājiet kopiju. Saņemšanu apstiprināsim pa e-pastu.",
+    "submitted": "Iesniegts",
+    "save": "Saglabāt kopiju",
+    "subject": "Atteikums no līguma"
+  },
+  "footer": {
+    "shop": "Veikals",
+    "help": "Palīdzība",
+    "legal": "Noteikumi un politika",
+    "contact": "Kontakti",
+    "cookies": "Sīkdatņu iestatījumi",
+    "rights": "Visas tiesības aizsargātas."
+  },
+  "not_found": {
+    "title": "Šādas lapas nav",
+    "text": "Iespējams, adrese ir ievadīta kļūdaini vai lapa ir pārvietota.",
+    "cta": "Skatīt visus produktus"
+  },
+  "blog": {
+    "read": "Lasīt rakstu",
+    "empty": "Rakstu vēl nav.",
+    "by": "Autors: {{ author }}"
+  },
+  "gift_card": {
+    "title": "Jūsu dāvanu karte",
+    "expired": "Šīs dāvanu kartes derīguma termiņš ir beidzies",
+    "code": "Dāvanu kartes kods",
+    "shop": "Doties uz veikalu",
+    "expires": "Derīga līdz {{ date }}"
+  },
+  "password": {
+    "title": "Drīz atvērsim",
+    "text": "Gatavojam veikalu atvēršanai.",
+    "enter": "Ieiet ar paroli",
+    "password": "Parole",
+    "submit": "Ieiet"
+  },
+  "date": {
+    "format": "%d.%m.%Y."
+  }
+}

@@ -1,0 +1,18 @@
+{%- comment -%}
+  One product on the first screen. Accepts: product, key, side (light or dark), part (text or product).
+  The text is drawn in both liquid layers, so it changes colour with them. The product and its link sit above.
+{%- endcomment -%}
+{%- if product.id -%}
+  {%- capture label -%}
+    <span class="hero__label"><b>{% if key != blank %}{% assign k = 'profiles.' | append: key | append: '.short' %}{{ k | t }}{% else %}{{ product.title }}{% endif %}</b> {% if key != blank %}{% assign k = 'profiles.' | append: key | append: '.size' %}<span class="hero__size">{{ k | t }}<br></span>{% endif %} {{ product.price | money }}</span>
+  {%- endcapture -%}
+  {%- if part == 'product' -%}
+    <a class="hero__item hero__item--{{ side }} hero__item--product" href="{{ product.url }}" aria-label="{{ label | strip_html | strip_newlines | strip | escape }}">
+      {%- render 'product-visual', product: product, key: key, eager: true, alt: '', sizes: '40vw' -%}{{ label }}
+    </a>
+  {%- else -%}
+    <span class="hero__item hero__item--{{ side }} hero__item--text" aria-hidden="true">
+      {%- render 'product-visual', product: product, key: key, eager: true, alt: '', sizes: '40vw' -%}{{ label }}
+    </span>
+  {%- endif -%}
+{%- endif -%}

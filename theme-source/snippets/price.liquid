@@ -1,0 +1,24 @@
+{%- comment -%} Accepts: product, variant (optional), key. Shows price and price per litre. {%- endcomment -%}
+{%- liquid
+  assign v = variant | default: product.selected_or_first_available_variant
+  assign ml = 0
+  case key
+    when 'brightening', 'enzyme'
+      assign ml = 500
+    when 'toothpaste'
+      assign ml = 100
+  endcase
+-%}
+<span class="price" data-price>
+  {%- if v.compare_at_price > v.price -%}
+    <span class="visually-hidden">{{ 'product.regular' | t }}</span><s>{{ v.compare_at_price | money }}</s>
+    <span class="visually-hidden">{{ 'product.sale' | t }}</span>
+  {%- endif -%}
+  <span class="price__now">{{ v.price | money }}</span>
+  {%- if v.unit_price_measurement -%}
+    <span class="price__unit">{{ v.unit_price | money }} / {% if v.unit_price_measurement.reference_value != 1 %}{{ v.unit_price_measurement.reference_value }}{% endif %}{{ v.unit_price_measurement.reference_unit }}</span>
+  {%- elsif ml > 0 -%}
+    {%- assign per_litre = v.price | times: 1000 | divided_by: ml -%}
+    <span class="price__unit">{{ per_litre | money }} {{ 'product.per_litre' | t }}</span>
+  {%- endif -%}
+</span>

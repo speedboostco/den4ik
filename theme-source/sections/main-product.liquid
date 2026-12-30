@@ -1,0 +1,113 @@
+{%- capture key -%}{%- render 'product-key', product: product -%}{%- endcapture -%}
+{%- liquid
+  assign key = key | strip
+  assign v = product.selected_or_first_available_variant
+  assign base = 'profiles.' | append: key
+  assign use_cut = false
+  if settings.use_cutouts and key != blank
+    assign use_cut = true
+  endif
+-%}
+<div class="pdp pdp--{{ key | default: 'plain' }}" data-pdp>
+  <div class="pdp__stage" data-pdp-stage="{{ key | default: 'plain' }}">
+    <div class="pdp__liquid" aria-hidden="true"></div>
+    {%- if use_cut -%}
+      <div class="pdp__media">{%- render 'product-visual', product: product, key: key, eager: true, alt: product.title -%}</div>
+    {%- endif -%}
+    {%- for media in product.media -%}
+      <div class="pdp__media">
+        {%- case media.media_type -%}
+          {%- when 'image' -%}
+            {%- if forloop.first and use_cut == false -%}
+              {{ media | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '500,900,1300,1800', sizes: '(min-width: 900px) 55vw, 100vw', class: 'photo' }}
+            {%- else -%}
+              {{ media | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '500,900,1300,1800', sizes: '(min-width: 900px) 55vw, 100vw', class: 'photo' }}
+            {%- endif -%}
+          {%- when 'video' -%}{{ media | video_tag: controls: true, class: 'photo' }}
+          {%- when 'external_video' -%}{{ media | external_video_url | external_video_tag }}
+          {%- when 'model' -%}{{ media | model_viewer_tag }}
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+    {%- assign total = product.media.size -%}{%- if use_cut -%}{%- assign total = total | plus: 1 -%}{%- endif -%}
+    {%- if total > 1 -%}
+      <div class="thumbs">
+        {%- if use_cut -%}<button type="button" aria-label="{{ 'product.media' | t: index: 1, product: product.title | escape }}">{%- render 'product-visual', product: product, key: key, alt: '' -%}</button>{%- endif -%}
+        {%- for media in product.media -%}
+          {%- assign n = forloop.index -%}{%- if use_cut -%}{%- assign n = n | plus: 1 -%}{%- endif -%}
+          <button type="button" aria-label="{{ 'product.media' | t: index: n, product: product.title | escape }}">{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="pdp__info">
+    <h1>{{ product.title }}</h1>
+    {%- if key != blank -%}
+      {%- assign k = base | append: '.line' -%}<p class="pdp__line">{{ k | t }}</p>
+      {%- render 'facts', key: key -%}
+    {%- endif -%}
+    <div class="pdp__price">{%- render 'price', product: product, variant: v, key: key -%}</div>
+    <p class="pdp__tax">{{ 'product.tax' | t }}</p>
+    {%- if settings.promo_enabled -%}{%- assign k = 'promo.hint_' | append: settings.promo_mode -%}<p class="pdp__hint">{{ k | t }}</p>{%- endif -%}
+
+    {%- form 'product', product, class: 'pdp__form', id: 'product-form', data-add: '' -%}
+      <input type="hidden" name="id" value="{{ v.id }}">
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <div class="field"><label for="opt-{{ forloop.index }}">{{ option.name }}</label>
+            <select id="opt-{{ forloop.index }}" data-option>{%- for value in option.values -%}<option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>{%- endfor -%}</select></div>
+        {%- endfor -%}
+        <script type="application/json" data-variants>{{ product.variants | json }}</script>
+      {%- endunless -%}
+      <div class="pdp__row">
+        <div class="qty">
+          <button type="button" data-step="-1" aria-label="{{ 'product.decrease' | t: product: product.title | escape }}">{% render 'icon', name: 'minus' %}</button>
+          <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'product.quantity' | t }}">
+          <button type="button" data-step="1" aria-label="{{ 'product.increase' | t: product: product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+        </div>
+        <button class="btn" type="submit" data-main-add {% unless v.available %}disabled{% endunless %}>{% if v.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
+      </div>
+      <p class="notice notice--error" data-error role="alert" hidden></p>
+      {%- if section.settings.dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+    {%- endform -%}
+
+    <div class="pdp__panels">
+      {%- if product.description != blank -%}
+        <details class="acc" open><summary>{{ 'product.description' | t }}{% render 'icon', name: 'chevron' %}</summary><div class="acc__body rte">{{ product.description }}</div></details>
+      {%- endif -%}
+      {%- assign panel_keys = 'ingredients,how_to_use,warnings' | split: ',' -%}
+      {%- assign panel_titles = 'product.ingredients,product.how_to,product.warnings' | split: ',' -%}
+      {%- for pk in panel_keys -%}
+        {%- assign mf = product.metafields.custom[pk] -%}
+        {%- if mf != blank -%}
+          <details class="acc" {% if pk == 'warnings' %}open{% endif %}><summary>{{ panel_titles[forloop.index0] | t }}{% render 'icon', name: 'chevron' %}</summary><div class="acc__body rte">{{ mf | metafield_tag }}</div></details>
+        {%- elsif request.design_mode -%}
+          {%- assign full = 'custom.' | append: pk -%}
+          <p class="editor-note"><strong>{{ panel_titles[forloop.index0] | t }}.</strong> {{ 'product.missing' | t: key: full }}</p>
+        {%- endif -%}
+      {%- endfor -%}
+      <details class="acc"><summary>{{ 'product.delivery' | t }}{% render 'icon', name: 'chevron' %}</summary><div class="acc__body"><p>{{ 'product.delivery_text' | t }}</p>
+        <p>{%- for policy in shop.policies -%}{%- if policy.url contains 'shipping' or policy.url contains 'refund' -%}<a href="{{ policy.url }}">{{ policy.title }}</a><br>{%- endif -%}{%- endfor -%}</p></div></details>
+      <details class="acc" open><summary>{{ 'product.responsible' | t }}{% render 'icon', name: 'chevron' %}</summary><div class="acc__body">{%- render 'company' -%}</div></details>
+    </div>
+  </div>
+</div>
+
+<div class="section"><div class="wrap">
+  <h2 style="margin-bottom:.8em">{{ 'product.pair' | t }}</h2>
+  <div class="grid grid--few">
+    {%- assign shown = 0 -%}
+    {%- for p in collections.all.products -%}
+      {%- if p.id != product.id and shown < 3 -%}{%- assign shown = shown | plus: 1 -%}{%- render 'product-card', product: p, uid: 'pair' -%}{%- endif -%}
+    {%- endfor -%}
+  </div>
+</div></div>
+
+{%- if v.available -%}
+<div class="buybar" data-buybar><p>{{ product.title }}<br>{{ v.price | money }}</p><button class="btn" type="button" aria-label="{{ 'product.add' | t }}: {{ product.title | escape }}">{{ 'product.add' | t }}</button></div>
+{%- endif -%}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{"name":"Product","settings":[{"type":"checkbox","id":"dynamic_checkout","label":"Show Shop Pay and other express buttons","default":true},{"type":"paragraph","content":"Ingredients, how to use and warnings come from the product metafields custom.ingredients, custom.how_to_use and custom.warnings."}]}
+{% endschema %}

@@ -1,0 +1,15 @@
+<div class="about-hero">
+  <div class="about-hero__copy"><h1>{{ 'about.title' | t }}</h1><p class="lead">{{ 'about.lead' | t }}</p></div>
+  <img src="{{ 'photo-stone.webp' | asset_url }}" alt="{{ 'profiles.brightening.name' | t }}" width="941" height="1242" fetchpriority="high">
+</div>
+<div class="wrap section split">
+  <div class="split__intro"><p class="lead">{{ 'about.p1' | t }}</p><p>{{ 'about.p2' | t }}</p></div>
+  <div><h2>{{ 'about.values' | t }}</h2>
+    <ul class="values">{%- for i in (1..5) -%}{%- assign kt = 'about.v' | append: i | append: 't' -%}{%- assign kd = 'about.v' | append: i -%}<li><strong>{{ kt | t }}</strong><span>{{ kd | t }}</span></li>{%- endfor -%}</ul>
+  </div>
+</div>
+<div class="mission"><div class="wrap section"><h2 class="h1">{{ 'about.mission' | t }}</h2><p>{{ 'about.mission_text' | t }}</p></div></div>
+<div class="wrap section">
+  <h2>{{ 'story.title' | t }}</h2>
+  <dl class="proof">{%- for i in (1..3) -%}{%- assign kt = 'story.point_' | append: i | append: '_title' -%}{%- assign kd = 'story.point_' | append: i -%}<div><dt>{{ kt | t }}</dt><dd>{{ kd | t }}</dd></div>{%- endfor -%}</dl>
+</div>

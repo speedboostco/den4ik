@@ -1,0 +1,1 @@
+{%- if settings.withdrawal_page != blank -%}{{ settings.withdrawal_page.url }}{%- else -%}{{ pages['contact'].url | default: '/pages/contact' }}?view=withdrawal{%- endif -%}

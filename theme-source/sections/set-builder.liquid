@@ -1,0 +1,39 @@
+{%- liquid
+  assign paste = section.settings.base | default: all_products['luxen-toothpaste']
+  assign a = section.settings.option_a | default: all_products['luxen-brightening-mouthwash-bottle']
+  assign b = section.settings.option_b | default: all_products['luxen-enzyme-oral-care-mouthwash-bottle']
+  assign v = paste.selected_or_first_available_variant
+-%}
+{%- if paste.id and a.id and b.id -%}
+<div class="set" data-set data-base-id="{{ v.id }}" data-base-price="{{ v.price }}" data-format="{{ 0 | money | strip_html | escape }}">
+  <div class="set__stage" data-pick="brightening" aria-hidden="true">
+    <div class="set__layer set__layer--a">
+      {%- render 'product-visual', product: paste, key: 'toothpaste', alt: '', sizes: '25vw' -%}
+      {%- render 'product-visual', product: a, key: 'brightening', alt: '', sizes: '25vw' -%}
+    </div>
+    <div class="set__layer set__layer--b">
+      {%- render 'product-visual', product: paste, key: 'toothpaste', alt: '', sizes: '25vw' -%}
+      {%- render 'product-visual', product: b, key: 'enzyme', alt: '', sizes: '25vw' -%}
+    </div>
+  </div>
+  <div class="set__copy">
+    <h2>{{ 'set.title' | t }}</h2>
+    <p>{{ 'set.text' | t }}</p>
+    <fieldset class="pick">
+      <legend>{{ 'set.choose' | t }}</legend>
+      {%- assign va = a.selected_or_first_available_variant -%}
+      {%- assign vb = b.selected_or_first_available_variant -%}
+      <label><span><input type="radio" name="set-{{ section.id }}" value="{{ va.id }}" data-key="brightening" data-price="{{ va.price }}" checked>{{ 'profiles.brightening.name' | t }}</span><span>{{ va.price | money }}</span></label>
+      <label><span><input type="radio" name="set-{{ section.id }}" value="{{ vb.id }}" data-key="enzyme" data-price="{{ vb.price }}">{{ 'profiles.enzyme.name' | t }}</span><span>{{ vb.price | money }}</span></label>
+    </fieldset>
+    {%- assign total = v.price | plus: va.price -%}
+    <p class="set__total"><span>{{ 'set.total' | t }}</span><b data-total aria-live="polite">{{ total | money }}</b></p>
+    <button class="btn btn--wide" type="button" data-set-add {% unless v.available and va.available %}disabled{% endunless %}>{{ 'set.cta' | t }}</button>
+    <p class="notice notice--error" data-error hidden></p>
+    <small>{{ 'set.delivery' | t }}</small>
+  </div>
+</div>
+{%- endif -%}
+{% schema %}
+{"name":"Set builder","settings":[{"type":"product","id":"base","label":"Toothpaste"},{"type":"product","id":"option_a","label":"Light mouthwash"},{"type":"product","id":"option_b","label":"Dark mouthwash"}],"presets":[{"name":"Set builder"}]}
+{% endschema %}

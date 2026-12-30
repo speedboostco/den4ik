@@ -1,0 +1,31 @@
+{%- comment -%} Cart contents shared by the drawer and the cart page. Accepts: uid {%- endcomment -%}
+{%- for item in cart.items -%}
+  {%- capture key -%}{%- render 'product-key', product: item.product -%}{%- endcapture -%}
+  {%- assign key = key | strip -%}
+  <div class="line line--{{ key | default: 'plain' }}" data-line="{{ item.key }}">
+    <a class="line__pic" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+      {%- if settings.use_cutouts and key != blank -%}{%- render 'product-visual', product: item.product, key: key, alt: '' -%}{%- elsif item.image -%}{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+    </a>
+    <div>
+      <h3><a href="{{ item.url }}">{{ item.product.title }}</a></h3>
+      {%- unless item.product.has_only_default_variant -%}<p class="mute">{{ item.variant.title }}</p>{%- endunless -%}
+      {%- for d in item.line_level_discount_allocations -%}<p class="line__tag">{{ d.discount_application.title | escape }}: −{{ d.amount | money }}</p>{%- endfor -%}
+    </div>
+    <p class="line__sum">{%- if item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}{{ item.final_line_price | money }}</p>
+    <div class="line__acts">
+      <div class="qty qty--sm">
+        <button type="button" data-step="-1" aria-label="{{ 'product.decrease' | t: product: item.product.title | escape }}">{% render 'icon', name: 'minus' %}</button>
+        <input type="number" name="updates[]" form="cart-form-{{ uid }}" value="{{ item.quantity }}" min="0" inputmode="numeric" aria-label="{{ 'product.quantity' | t }}: {{ item.product.title | escape }}">
+        <button type="button" data-step="1" aria-label="{{ 'product.increase' | t: product: item.product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+      </div>
+      <a class="text-btn" href="{{ item.url_to_remove }}" data-remove aria-label="{{ 'cart.remove_item' | t: product: item.product.title | escape }}">{{ 'cart.remove' | t }}</a>
+    </div>
+  </div>
+{%- endfor -%}
+{%- if settings.promo_enabled and cart.total_discount == 0 -%}
+  {%- if settings.promo_mode == 'same' -%}
+    <p class="nudge">{{ 'promo.cart_same' | t: product: cart.items.first.product.title | escape }}</p>
+  {%- elsif cart.item_count == 1 -%}
+    <p class="nudge">{{ 'promo.any' | t }}</p>
+  {%- endif -%}
+{%- endif -%}

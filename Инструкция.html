@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:17px/1.6 -apple-system,system-ui,sans-serif;max-width:760px;margin:48px auto;padding:0 24px;color:#111}h1{font-size:34px;line-height:1.15}h2{margin-top:1.8em}h3{margin-top:1.5em}.n{background:#C9DDF2;padding:14px 18px}code{background:#EEF1F4;padding:2px 6px}li{margin:.35em 0}</style><title>Инструкция</title><h1>Luxen: как запустить новый сайт</h1>
+<p>Живой магазин не изменится, пока вы не нажмёте Publish.</p>
+<h2>1. Сделать копию</h2><ol><li>Products → Export → All products. Сохраните файл.</li><li>Старая тема останется в Online Store → Themes. Не удаляйте её пару недель.</li></ol>
+<h2>2. Загрузить новую тему</h2><ol><li>Online Store → Themes → Add theme → Upload zip file → <code>1-luxen-seam-theme.zip</code>. Распаковывать не нужно.</li><li>Откройте Preview. Publish пока не нажимайте.</li></ol><p>Меню, товары, страницы, корзина и чекаут подтянутся из магазина сами.</p>
+<h2>3. Перенести товары</h2><ol><li><b>Тексты.</b> Products → Import → <code>2-товары-LV.csv</code>, включите «Overwrite products with matching handles». Меняются только название, описание и SEO.</li>
+<li><b>Фото.</b> Откройте товар, добавьте в Media файлы <code>…-1-liquid.jpg</code> и <code>…-2-white.jpg</code> из папки <code>товары/фото</code>. Поставьте liquid первым, старое зелёное фото удалите, нажмите Save. Так для трёх товаров.</li>
+<li><b>Alt.</b> Нажмите на фото → Add alt text. Текст есть в <code>товары/Карточки-товаров.html</code>.</li>
+<li><b>Английский.</b> Скопируйте тексты из той же страницы в Translate &amp; Adapt.</li></ol>
+<p class="n">Товары, цены и остатки живой магазин и новая тема делят между собой. Новые фото и названия покупатели увидят сразу, ещё до публикации темы. Поэтому шаг 3 делайте в тот же день, что и Publish.</p>
+<p>Бутылки без фона на главной, в каталоге и корзине уже встроены в тему. Настройку Theme settings → Product images → «Use the built-in studio cutouts» оставьте включённой: выключите её, и вместо вырезок появятся фото из карточек.</p>
+<p>У коллекций Mouthwashes и Toothpastes могут остаться старые картинки. Новая тема их не показывает, но для порядка замените их в Products → Collections.</p>
+<h2>4. Настроить в админке</h2><p>Тема на это повлиять не может.</p>
+<ol>
+<li><b>Скидка.</b> Сейчас 10% действует только на два одинаковых товара, и новый баннер так и пишет. Если нужна скидка на любые два, создайте одну автоматическую скидку на все товары вместо трёх, затем в теме: Theme settings → Offer → «Any two products».</li>
+<li><b>Рассылка в чекауте.</b> Settings → Checkout: снимите предварительный выбор согласия на email-рассылку.</li>
+<li><b>Отказ от договора.</b> Кнопка и форма в теме готовы, заявления приходят на почту магазина. Письмо-подтверждение покупателю Shopify с этой формы сам не шлёт, а закон его требует. Поэтому включите Self-serve returns and cancellations (Settings → Customer accounts) и правила возврата на 14 дней (Settings → Policies). До этого отвечайте на каждое заявление вручную.</li>
+<li><b>Политики.</b> Вставьте латышские тексты из папки <code>тексты</code>.</li>
+<li><b>Состав, применение, предупреждения.</b> Settings → Custom data → Products: создайте поля <code>custom.ingredients</code>, <code>custom.how_to_use</code>, <code>custom.warnings</code> (Rich text). Заполните с этикетки, на карточках они появятся сами.</li>
+<li><b>Почта и DNS.</b> Заведите почту на домене, добавьте SPF и отчёты DMARC. Затем смените адрес в Theme settings → Company details.</li>
+</ol>
+<h2>5. Что я принял сам, проверьте</h2><ul>
+<li>Ответственным лицом указана SIA “Luxen Produkts”.</li>
+<li>Объёмы 500, 500 и 100 мл взяты с фото упаковки, по ним считается цена за литр.</li>
+<li>Слоган «Izcel savu smaidu» мой перевод «Elevate your smile». Меняется в редакторе, секция Liquid hero.</li>
+<li>Обещания смягчены до того, что написано на этикетке.</li>
+<li>Данные о CPNP, CPSR и лабораторных тестах взяты с текущей страницы About us, документов я не видел.</li>
+<li>Латышские тексты пусть вычитает носитель языка.</li></ul>
+<h2>6. Перед публикацией</h2><ul><li>Откройте главную на своём телефоне и на не самом новом Android: волна должна идти плавно. Анимации выключаются в Theme settings → Motion.</li><li>Сделайте тестовый заказ с выбором пакомата.</li><li>Отправьте тестовое заявление на отказ и сообщение с формы контактов.</li><li>Откройте сайт из Латвии в режиме инкогнито и проверьте баннер cookies.</li></ul><h2>7. Переключить магазин</h2><p>Online Store → Themes → Luxen Seam → Publish. Если что-то не так, нажмите Publish на старой теме, и она вернётся.</p></html>

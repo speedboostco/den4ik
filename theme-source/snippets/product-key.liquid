@@ -1,0 +1,2 @@
+{%- comment -%} Returns brightening, enzyme, toothpaste or nothing. Capture and strip the output. {%- endcomment -%}
+{%- if product.handle contains 'toothpaste' -%}toothpaste{%- elsif product.handle contains 'brightening' -%}brightening{%- elsif product.handle contains 'enzyme' -%}enzyme{%- endif -%}

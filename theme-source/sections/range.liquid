@@ -1,0 +1,18 @@
+{%- liquid
+  assign p1 = section.settings.product_1 | default: all_products['luxen-brightening-mouthwash-bottle']
+  assign p2 = section.settings.product_2 | default: all_products['luxen-enzyme-oral-care-mouthwash-bottle']
+  assign p3 = section.settings.product_3 | default: all_products['luxen-toothpaste']
+-%}
+<div class="range" {% if section.settings.pin %}data-pin{% endif %} style="--scenes:3">
+  <div class="range__stage">
+    {%- render 'scene', product: p1 -%}
+    {%- render 'scene', product: p2 -%}
+    {%- render 'scene', product: p3 -%}
+  </div>
+</div>
+{% schema %}
+{"name":"Product range on scroll","settings":[
+{"type":"product","id":"product_1","label":"First product"},{"type":"product","id":"product_2","label":"Second product"},{"type":"product","id":"product_3","label":"Third product"},
+{"type":"checkbox","id":"pin","label":"Change products with the liquid while scrolling","default":true}
+],"presets":[{"name":"Product range on scroll"}]}
+{% endschema %}

@@ -1,0 +1,25 @@
+{%- comment -%} Accepts: product {%- endcomment -%}
+{%- if product.id -%}
+{%- capture key -%}{%- render 'product-key', product: product -%}{%- endcapture -%}
+{%- assign key = key | strip -%}
+{%- assign base = 'profiles.' | append: key -%}
+<section class="scene scene--{{ key | default: 'plain' }}">
+  <div class="scene__media">{%- render 'product-visual', product: product, key: key, alt: product.title, sizes: '50vw' -%}</div>
+  <div class="scene__copy">
+    {%- if key != blank -%}
+      {%- assign k = base | append: '.name' -%}<h2>{{ k | t }}</h2>
+      {%- assign k = base | append: '.line' -%}<p>{{ k | t }}</p>
+      {%- render 'facts', key: key -%}
+    {%- else -%}
+      <h2>{{ product.title }}</h2><p>{{ product.description | strip_html | truncatewords: 24 }}</p>
+    {%- endif -%}
+    {%- render 'price', product: product, key: key -%}
+    <div class="scene__buy">
+      {%- assign on_dark = '' -%}
+      {%- if key == 'enzyme' -%}{%- assign on_dark = 'btn--on-dark' -%}{%- endif -%}
+      {%- render 'quick-add', product: product, uid: 'scene', class: on_dark -%}
+      <a class="scene__link" data-scene-link href="{{ product.url }}" aria-label="{{ 'range.view' | t }}: {{ product.title | escape }}">{{ 'range.view' | t }}</a>
+    </div>
+  </div>
+</section>
+{%- endif -%}

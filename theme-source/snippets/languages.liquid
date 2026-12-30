@@ -1,0 +1,7 @@
+{%- comment -%} Accepts: uid {%- endcomment -%}
+{%- assign form_id = 'lang-' | append: uid -%}
+{%- form 'localization', id: form_id -%}
+  {%- for language in localization.available_languages -%}
+    <button type="submit" name="locale_code" value="{{ language.iso_code }}" lang="{{ language.iso_code }}" aria-label="{{ language.iso_code | upcase }}, {{ language.endonym_name | capitalize }}" aria-current="{% if language.iso_code == localization.language.iso_code %}true{% else %}false{% endif %}">{{ language.iso_code | upcase }}</button>
+  {%- endfor -%}
+{%- endform -%}

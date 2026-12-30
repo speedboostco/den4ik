@@ -1,0 +1,13 @@
+{%- comment -%} Accepts: product, uid {%- endcomment -%}
+{%- capture key -%}{%- render 'product-key', product: product -%}{%- endcapture -%}
+{%- assign key = key | strip -%}
+<article class="card card--{{ key | default: 'plain' }}">
+  <a class="card__stage" href="{{ product.url }}" tabindex="-1" aria-hidden="true" data-morph>
+    {%- render 'product-visual', product: product, key: key, sizes: '(min-width: 900px) 33vw, 50vw' -%}
+  </a>
+  <div class="card__body">
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {%- render 'price', product: product, key: key -%}
+    {%- render 'quick-add', product: product, uid: uid -%}
+  </div>
+</article>

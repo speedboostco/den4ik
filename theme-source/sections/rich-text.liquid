@@ -1,0 +1,4 @@
+<div class="section"><div class="wrap"><div class="rte">{% if section.settings.title != blank %}<h2>{{ section.settings.title | escape }}</h2>{% endif %}{{ section.settings.text }}</div></div></div>
+{% schema %}
+{"name":"Text","settings":[{"type":"text","id":"title","label":"Heading"},{"type":"richtext","id":"text","label":"Text"}],"presets":[{"name":"Text"}]}
+{% endschema %}

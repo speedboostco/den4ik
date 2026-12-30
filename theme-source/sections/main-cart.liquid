@@ -1,0 +1,16 @@
+<div class="wrap" style="padding-bottom:var(--space)">
+  <div class="page-head" style="padding-bottom:0"><h1>{{ 'cart.title' | t }}</h1></div>
+  <div data-cart-section="{{ section.id }}">
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-page">
+        <div><h2 class="visually-hidden">{{ 'collection.all' | t }}</h2>{%- render 'cart-lines', uid: 'page' -%}</div>
+        <div>{%- render 'cart-summary', uid: 'page' -%}{%- if additional_checkout_buttons -%}<div style="margin-top:16px">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}</div>
+      </div>
+    {%- else -%}
+      <div class="empty"><p>{{ 'cart.empty' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.empty_cta' | t }}</a></div>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{"name":"Cart","settings":[]}
+{% endschema %}

@@ -1,0 +1,45 @@
+{%- liquid
+  assign light = section.settings.light_product | default: all_products['luxen-brightening-mouthwash-bottle']
+  assign dark = section.settings.dark_product | default: all_products['luxen-enzyme-oral-care-mouthwash-bottle']
+  assign t1 = section.settings.title_1
+  if t1 == blank
+    assign t1 = 'hero.title_1' | t
+  endif
+  assign t2 = section.settings.title_2
+  if t2 == blank
+    assign t2 = 'hero.title_2' | t
+  endif
+-%}
+{%- capture light_key -%}{%- render 'product-key', product: light -%}{%- endcapture -%}
+{%- capture dark_key -%}{%- render 'product-key', product: dark -%}{%- endcapture -%}
+{%- assign light_key = light_key | strip -%}
+{%- assign dark_key = dark_key | strip -%}
+<div class="hero" data-hero>
+  <div class="hero__side hero__side--light">
+    <h1 class="hero__title display"><span>{{ t1 | escape }}</span> <span>{{ t2 | escape }}</span></h1>
+    {%- render 'hero-item', product: light, key: light_key, side: 'light', part: 'text' -%}
+    {%- render 'hero-item', product: dark, key: dark_key, side: 'dark', part: 'text' -%}
+  </div>
+  <div class="hero__side hero__side--dark" data-hero-dark aria-hidden="true">
+    <div class="hero__title display"><span>{{ t1 | escape }}</span> <span>{{ t2 | escape }}</span></div>
+    {%- render 'hero-item', product: light, key: light_key, side: 'light', part: 'text' -%}
+    {%- render 'hero-item', product: dark, key: dark_key, side: 'dark', part: 'text' -%}
+  </div>
+  <div class="hero__items">
+    {%- render 'hero-item', product: light, key: light_key, side: 'light', part: 'product' -%}
+    {%- render 'hero-item', product: dark, key: dark_key, side: 'dark', part: 'product' -%}
+  </div>
+  {%- if settings.motion -%}
+    <button class="hero__pause hero__pause--off" type="button" data-motion="off" aria-label="{{ 'general.motion_off' | t }}">{% render 'icon', name: 'pause' %}</button>
+    <button class="hero__pause hero__pause--on" type="button" data-motion="on" aria-label="{{ 'general.motion_on' | t }}">{% render 'icon', name: 'play' %}</button>
+  {%- endif -%}
+  <div class="hero__foot"><a class="btn" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{% if section.settings.cta != blank %}{{ section.settings.cta | escape }}{% else %}{{ 'hero.cta' | t }}{% endif %}</a></div>
+</div>
+{% schema %}
+{"name":"Liquid hero","settings":[
+{"type":"paragraph","content":"Leave text fields empty to use the built-in Latvian and English text."},
+{"type":"text","id":"title_1","label":"Heading, line 1"},{"type":"text","id":"title_2","label":"Heading, line 2"},
+{"type":"text","id":"cta","label":"Button text"},{"type":"url","id":"link","label":"Button link"},
+{"type":"product","id":"light_product","label":"Product on the light side"},{"type":"product","id":"dark_product","label":"Product on the dark side"}
+],"presets":[{"name":"Liquid hero"}]}
+{% endschema %}
