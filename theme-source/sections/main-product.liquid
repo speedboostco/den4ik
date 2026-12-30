@@ -7,6 +7,10 @@
   if settings.use_cutouts and key != blank
     assign use_cut = true
   endif
+  assign show_media = true
+  if use_cut and settings.hide_photos
+    assign show_media = false
+  endif
 -%}
 <div class="pdp pdp--{{ key | default: 'plain' }}" data-pdp>
   <div class="pdp__stage" data-pdp-stage="{{ key | default: 'plain' }}">
@@ -14,6 +18,7 @@
     {%- if use_cut -%}
       <div class="pdp__media">{%- render 'product-visual', product: product, key: key, eager: true, alt: product.title -%}</div>
     {%- endif -%}
+    {%- if show_media -%}
     {%- for media in product.media -%}
       <div class="pdp__media">
         {%- case media.media_type -%}
@@ -38,6 +43,7 @@
           <button type="button" aria-label="{{ 'product.media' | t: index: n, product: product.title | escape }}">{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button>
         {%- endfor -%}
       </div>
+    {%- endif -%}
     {%- endif -%}
   </div>
 

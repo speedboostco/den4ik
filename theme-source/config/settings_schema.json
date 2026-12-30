@@ -1,5 +1,5 @@
 [
-  {"name":"theme_info","theme_name":"Luxen Seam","theme_version":"1.1.0","theme_author":"Luxen Produkts","theme_documentation_url":"https://www.luxenproducts.com","theme_support_url":"https://www.luxenproducts.com/pages/contact"},
+  {"name":"theme_info","theme_name":"Luxen Seam","theme_version":"1.2.0","theme_author":"Luxen Produkts","theme_documentation_url":"https://www.luxenproducts.com","theme_support_url":"https://www.luxenproducts.com/pages/contact"},
   {"name":"Offer","settings":[
     {"type":"checkbox","id":"promo_enabled","label":"Show the 10% offer across the site","default":true},
     {"type":"select","id":"promo_mode","label":"How the discount works","options":[{"value":"same","label":"Two of the same product"},{"value":"any","label":"Any two products"}],"default":"same","info":"This changes the text only. It must match the automatic discount in Shopify admin, under Discounts."}
@@ -17,7 +17,8 @@
     {"type":"checkbox","id":"clean_about","label":"Use the clean built-in text on the About us page","default":true,"info":"Turn off to show the page content from Shopify admin."}
   ]},
   {"name":"Product images","settings":[
-    {"type":"checkbox","id":"use_cutouts","label":"Use the built-in studio cutouts","default":true,"info":"Turn off after you upload new photos to the products."}
+    {"type":"checkbox","id":"use_cutouts","label":"Use the built-in studio cutouts","default":true,"info":"Turn off after you upload new photos to the products."},
+    {"type":"checkbox","id":"hide_photos","label":"Show only the cutout on product pages","default":true,"info":"Hides the photos added to the product, such as the old green ones. Turn off to show them too."}
   ]},
   {"name":"Colours","settings":[
     {"type":"color","id":"c_light","label":"Light side","default":"#FFFFFF"},
